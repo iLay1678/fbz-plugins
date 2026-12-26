@@ -61,11 +61,53 @@ hub/catalog-signature.json     公开目录签名凭据（不含密钥）
 v2/catalog.json                GitHub Raw 静态兼容目录
 site/v2/catalog.json           完整签名目录
 site/_headers                 完整目录签名 HTTP 头
-tools/                        生成、验签、远程验证与回归测试
+action.yml                   可复用 GitHub Composite Action
+tools/                        自动同步、生成、验签、远程验证与回归测试
 .github/workflows/             CI 校验
 ```
 
-## 后续新增或更新插件
+## 自动同步（推荐）
+
+市场仓库提供可复用的 GitHub Composite Action：`iLay1678/fbz-plugins@action-v1.0.0`。RE0 或其他插件工程发布正式 Release 后调用；建议在可信发行工作流中固定到经过验证的 Action commit SHA，更新时主动审查。不要从 PR、未审查分支、外部 Fork 触发有密钥的同步。
+
+### 一次性配置
+
+在 [GitHub Fine-grained PAT](https://github.com/settings/personal-access-tokens/new) 创建仅选择 `iLay1678/fbz-plugins` 仓库的 Token，**Repository permissions → Contents: Read and write**，设置有效期。将其保存到原插件仓库 **Settings → Secrets and variables → Actions → New repository secret**，名称 `FBZ_MARKET_TOKEN`。不需要 Workflow 权限或整个账户的 repo 访问。原插件的 `GITHUB_TOKEN` 只用于读取本仓库 Release，不能代替市场写入 Token。
+
+市场目录签名私钥须与 `hub/config.json` 的公钥匹配。RE0 当前的 `FBZ_SIGNING_KEY_JSON` 正好是该公钥对应的私钥，可直接用于目录签名；其余插件若使用独立发布者密钥，在各自可信发行环境配置匹配 Hub 公钥的 `FBZ_HUB_SIGNING_KEY_JSON`。不要把私钥写进文件或仓库。首次新插件须提供明确公开的 [元数据模板](examples/plugin-metadata.json)，原有插件默认沿用市场元数据；发布权限/域名发生改变时务必同步审查元数据。
+
+### 在原插件的 Release 流程调用
+
+在原本发布 Release 的步骤之后（或另一个依赖 release job 的 job）调用：
+
+```yaml
+- name: Sync published plugin to FBZ marketplace
+  uses: iLay1678/fbz-plugins@action-v1.0.0
+  with:
+    plugin-id: top.ilay.re0
+    release-tag: v1.2.3 # 换成刚刚已发布的稳定 tag，例如 needs.build.outputs.version
+    source-token: ${{ github.token }} # 默认当前仓库 token，contents: read 即可
+    market-token: ${{ secrets.FBZ_MARKET_TOKEN }}
+    hub-signing-key-json: ${{ secrets.FBZ_SIGNING_KEY_JSON }} # RE0 可复用
+    changelog: "本版本公开更新说明" # 选填，绝不自动复制私有 Release 正文
+    # metadata-file: .github/fbz-market.json # 新插件必须提供，已有插件可选
+```
+
+运行于 Linux GitHub-hosted runner，Action 自带 Node 22，使用 Python 3、Git、GitHub CLI 和 OpenSSL。发布源仓库可选 `source-repository`（默认调用者），`source-token` 要有读取该 Release 的权限。现有插件更新不要求 checkout 原私有仓库；新插件的 `metadata-file` 是调用者已 checkout 工作区内的公开 JSON 文件，格式见模板。支持稳定 `vX.Y.Z` 且必须已正式发布的 Release，暂不自动收录 draft 或 prerelease。
+
+原 Release 必须提供四个不可变附件：
+
+- `<plugin-id>-<version>.zip`
+- `<plugin-id>-<version>.sig.json`（Hub 兼容独立签名 JSON）
+- `<plugin-id>-<version>.sig.txt`
+- `SHA256SUMS.txt`
+
+Action 只下载上述具名附件并核对 GitHub Release 的大小与摘要；随后验签、检查 ZIP/manifest/native 二进制哈希、版本和发布者公钥，保留历史包。自动使用包含包的 commit SHA 构造不可变下载地址，更新市场元数据及原生平台，生成并签名两个目录与响应头。新包与对应目录通过同一次快速前进 push 提交至市场 `main`；新目录不会先于安装包发布。并发同步自动重试且不 force push；同版本同文件幂等，拒绝旧版本降级、同版本覆盖、匹配吊销或发布者换钥。若需要换钥或覆盖，请人工审查，不应绕过。
+
+Action outputs: `result`（`published` / `unchanged`）、`commit`（市场提交 SHA）、`version`。公开变化会触发市场 CI；如果已经连接 Cloudflare Pages，main 推送会触发部署。重跑失败的市场同步不应重新发布原插件。RE0 仓库已保留独立市场同步入口用于按 tag 补录。
+
+## 手动新增或更新插件（备用）
+
 
 1. 在原插件工程完成发布，获得正式 ZIP、签名 JSON、签名文本及 SHA256SUMS.txt；不要重打包、修改已签名内容。将四个文件按 ID 和版本放入 `packages/`，提交到本仓库。每个版本的 URL 固定到含该 ZIP 的 Git commit SHA（或已上传的本仓库 Release 附件），不要用可变分支或私有下载地址作为目录下载链接。
 2. 新建或修改 `plugins/<插件ID>.json`，参照 RE0 元数据。生成脚本从原 ZIP 的 manifest、实际文件大小、SHA256 及签名派生所有关键字段；Native 平台必须与清单二进制一致。更新 `hub/config.json` 的 `generatedAt` 为本轮 ISO 8601 UTC 时间。按实际情况维护吊销记录，避免旧版无声替换。

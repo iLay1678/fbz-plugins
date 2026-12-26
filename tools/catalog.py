@@ -6,6 +6,7 @@ No private signing key is needed here. Python standard library + OpenSSL 3.
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import tempfile
@@ -14,7 +15,7 @@ from datetime import datetime
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(os.environ.get("FBZ_MARKET_ROOT", Path(__file__).resolve().parent.parent)).resolve()
 HEX = re.compile(r"[0-9a-f]{64}\Z")
 SIGN = re.compile(r"ed25519:([A-Za-z0-9._-]{1,64}):([0-9a-f]{128})\Z")
 ID = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}\Z")
