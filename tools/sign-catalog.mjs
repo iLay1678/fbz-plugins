@@ -3,7 +3,7 @@
 import { createHash, createPrivateKey, createPublicKey, sign, verify } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-const root = resolve(import.meta.dirname, '..')
+const root = process.env.FBZ_MARKET_ROOT ? resolve(process.env.FBZ_MARKET_ROOT) : resolve(import.meta.dirname, '..')
 try {
   const config = JSON.parse(readFileSync(resolve(root, 'hub/config.json')))
   const body = readFileSync(resolve(root, 'site/v2/catalog.json'))

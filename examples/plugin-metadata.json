@@ -1,0 +1,24 @@
+{
+  "author": "iLay1678",
+  "category": "utility",
+  "tags": ["新插件"],
+  "iconUrl": null,
+  "compatibility": {
+    "minFbzVersion": null,
+    "maxFbzVersion": null,
+    "platforms": ["any"]
+  },
+  "security": {
+    "allowedHosts": [],
+    "openSource": false,
+    "repoUrl": null,
+    "auditStatus": "unverified"
+  },
+  "pricing": {
+    "model": "free",
+    "priceLabel": "免费",
+    "purchaseUrl": null,
+    "activationType": "none",
+    "trialAvailable": false
+  }
+}

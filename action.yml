@@ -1,0 +1,64 @@
+name: Sync signed FBZ plugin to iLay marketplace
+description: Import an immutable published plugin Release, verify both signatures and update the signed Hub v2 catalog atomically.
+branding:
+  icon: package
+  color: blue
+inputs:
+  plugin-id:
+    description: Exact manifest plugin ID, e.g. top.ilay.re0.
+    required: true
+  release-tag:
+    description: Published stable GitHub Release tag, vX.Y.Z.
+    required: true
+  source-repository:
+    description: Repository containing the published Release; defaults to the calling repository.
+    required: false
+    default: ${{ github.repository }}
+  source-token:
+    description: Token with contents read access to the source Release; defaults to the caller GITHUB_TOKEN.
+    required: false
+    default: ${{ github.token }}
+  market-token:
+    description: Fine-grained token with Contents read/write on iLay1678/fbz-plugins only.
+    required: true
+  hub-signing-key-json:
+    description: Secret JSON containing the private key matching the pinned hub public key.
+    required: true
+  metadata-file:
+    description: Optional public metadata JSON path relative to caller checkout; required for a new plugin.
+    required: false
+    default: ''
+  changelog:
+    description: Optional explicitly public release changelog. Private release body is never copied.
+    required: false
+    default: ''
+outputs:
+  result:
+    description: published or unchanged.
+    value: ${{ steps.sync.outputs.result }}
+  commit:
+    description: Verified marketplace main commit.
+    value: ${{ steps.sync.outputs.commit }}
+  version:
+    description: Imported version.
+    value: ${{ steps.sync.outputs.version }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+    - name: Verify and synchronize published release
+      id: sync
+      shell: bash
+      env:
+        FBZ_PLUGIN_ID: ${{ inputs.plugin-id }}
+        FBZ_RELEASE_TAG: ${{ inputs.release-tag }}
+        FBZ_SOURCE_REPOSITORY: ${{ inputs.source-repository }}
+        FBZ_SOURCE_TOKEN: ${{ inputs.source-token }}
+        FBZ_MARKET_TOKEN: ${{ inputs.market-token }}
+        FBZ_HUB_SIGNING_KEY_JSON: ${{ inputs.hub-signing-key-json }}
+        FBZ_METADATA_FILE: ${{ inputs.metadata-file }}
+        FBZ_CHANGELOG: ${{ inputs.changelog }}
+        FBZ_ACTION_PATH: ${{ github.action_path }}
+      run: python3 "$FBZ_ACTION_PATH/tools/sync_release.py"
