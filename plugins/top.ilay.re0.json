@@ -1,0 +1,42 @@
+{
+  "package": "packages/top.ilay.re0/1.2.2/top.ilay.re0-1.2.2.zip",
+  "downloadUrl": "https://raw.githubusercontent.com/iLay1678/fbz-plugins/264b5e4ae6022f0b200e3a8a111343f8ff646d3c/packages/top.ilay.re0/1.2.2/top.ilay.re0-1.2.2.zip",
+  "author": "iLay1678",
+  "category": "automation",
+  "tags": [
+    "RE0",
+    "自动签到",
+    "Telegram",
+    "115",
+    "Rust"
+  ],
+  "iconUrl": null,
+  "compatibility": {
+    "minFbzVersion": null,
+    "maxFbzVersion": null,
+    "platforms": [
+      "x86_64-unknown-linux-gnu",
+      "aarch64-unknown-linux-gnu"
+    ]
+  },
+  "security": {
+    "allowedHosts": [
+      "re0.ilay.workers.dev",
+      "api.themoviedb.org"
+    ],
+    "openSource": false,
+    "repoUrl": null,
+    "auditStatus": "unverified"
+  },
+  "pricing": {
+    "model": "free",
+    "priceLabel": "插件免费；RE0 服务积分另计",
+    "purchaseUrl": null,
+    "activationType": "none",
+    "trialAvailable": false
+  },
+  "release": {
+    "publishedAt": "2026-12-24T12:45:17Z",
+    "changelog": "兼容 FBZ Telegram 指令的数组、字符串及原始文本参数；保留普通签到/赌狗签到、115 资源查询、积分限额及确认解锁，显示分享链接与访问码，不转存。"
+  }
+}

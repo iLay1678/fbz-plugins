@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "2.0",
+  "generatedAt": "2026-12-26T14:36:00Z",
+  "hub": {
+    "id": "top.ilay.fbz-plugins",
+    "name": "iLay FBZ 插件市场",
+    "description": "iLay1678 维护的 FBZ 社区插件分发目录。",
+    "websiteUrl": "https://github.com/iLay1678/fbz-plugins",
+    "apiBaseUrl": null,
+    "takedownUrl": "https://github.com/iLay1678/fbz-plugins/issues",
+    "publicKeyHex": null
+  },
+  "revocations": [],
+  "plugins": [
+    {
+      "id": "top.ilay.re0",
+      "name": "iLay RE0 资源助手（原生）",
+      "version": "1.2.2",
+      "description": "iLay RE0（ilay.top）原生 Rust 托管版。自动签到（普通签到/赌狗签到）、115 资源查询、二次确认解锁及分享链接；不执行转存。",
+      "author": "iLay1678",
+      "permissions": [
+        {
+          "key": "scheduler.register",
+          "reason": "每日自动签到（默认普通，显式选择赌狗签到时可能扣分）"
+        },
+        {
+          "key": "admin.menu",
+          "reason": "FBZ 内置管理配置页"
+        }
+      ],
+      "iconUrl": null,
+      "downloadUrl": "https://raw.githubusercontent.com/iLay1678/fbz-plugins/264b5e4ae6022f0b200e3a8a111343f8ff646d3c/packages/top.ilay.re0/1.2.2/top.ilay.re0-1.2.2.zip",
+      "checksumSha256": "74abb7fbee5a0067f0169bfd3dfa4a7de029d66255b1385c2da11dbb64795b63",
+      "signature": "ed25519:pub-cb2d3bed028e:9f52cdce2e3a92fd54dbdc329bc639c604a5c7789e0a5b08d68fe787daa0eff979f855e0f32a0f2b56e357762d2b88955a2911d6845131208acf12f80f48410d",
+      "category": "automation",
+      "tags": [
+        "RE0",
+        "自动签到",
+        "Telegram",
+        "115",
+        "Rust"
+      ],
+      "runtime": "http-sidecar",
+      "storageProtocol": "none",
+      "publisher": {
+        "handle": "iLay1678",
+        "keyId": "pub-cb2d3bed028e",
+        "publicKeyHex": "8ac9b4aa3663fa8e8acde3916ce577c94c2c3b4433ecffc46c39f2e6b29f7405",
+        "anonymous": false
+      },
+      "compatibility": {
+        "apiVersion": "1",
+        "minFbzVersion": null,
+        "maxFbzVersion": null,
+        "platforms": [
+          "x86_64-unknown-linux-gnu",
+          "aarch64-unknown-linux-gnu"
+        ]
+      },
+      "security": {
+        "sandboxLevel": "host_process",
+        "allowedHosts": [
+          "re0.ilay.workers.dev",
+          "api.themoviedb.org"
+        ],
+        "openSource": false,
+        "repoUrl": null,
+        "auditStatus": "unverified"
+      },
+      "pricing": {
+        "model": "free",
+        "priceLabel": "插件免费；RE0 服务积分另计",
+        "purchaseUrl": null,
+        "activationType": "none",
+        "trialAvailable": false
+      },
+      "rating": {
+        "average": 0,
+        "count": 0,
+        "verifiedAverage": 0,
+        "verifiedCount": 0,
+        "currentVersionAverage": 0,
+        "currentVersionCount": 0
+      },
+      "release": {
+        "publishedAt": "2026-12-24T12:45:17Z",
+        "sizeBytes": 3224936,
+        "changelog": "兼容 FBZ Telegram 指令的数组、字符串及原始文本参数；保留普通签到/赌狗签到、115 资源查询、积分限额及确认解锁，显示分享链接与访问码，不转存。"
+      }
+    }
+  ]
+}

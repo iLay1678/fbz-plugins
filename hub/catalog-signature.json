@@ -1,0 +1,6 @@
+{
+  "catalogSha256": "8a73a059414d005b10e0375eba5a4d03ce0b39d3152643bbbe8888542c66ec3b",
+  "keyId": "hub-ilay-2026",
+  "publicKeyHex": "8ac9b4aa3663fa8e8acde3916ce577c94c2c3b4433ecffc46c39f2e6b29f7405",
+  "signature": "ed25519:hub-ilay-2026:5ed96f39bc6dfcd69f1fb9c0b23b0ae44420cf70a043729212a7b0393821307b0c2f2557a281f71c244eb1ff10f6895b6fb869cc873ee5a5cd1f6ede51248b0f"
+}
