@@ -1,0 +1,28 @@
+name: Create verified Action v1 alias
+on:
+  push:
+    branches: [release-action/v1.0.0]
+    paths: [.github/workflows/tag-major-v1.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      ACTION_SHA: 28b8c90068343581d28ad7a6be7ef0e19df08055
+    steps:
+      - name: Create major tag from verified version
+        run: |
+          set -euo pipefail
+          [[ "$REPO" == iLay1678/fbz-plugins ]]
+          [[ "$(gh api "repos/$REPO/git/ref/tags/action-v1.0.0" --jq .object.sha)" == "$ACTION_SHA" ]]
+          gh api "repos/$REPO/actions/runs/51964438075" | jq -e --arg target "$ACTION_SHA" '.head_sha == $target and .status == "completed" and .conclusion == "success"'
+          if gh api "repos/$REPO/git/ref/tags/v1" --silent 2>/dev/null; then
+            [[ "$(gh api "repos/$REPO/git/ref/tags/v1" --jq .object.sha)" == "$ACTION_SHA" ]]
+          else
+            gh api --method POST "repos/$REPO/git/refs" -f ref=refs/tags/v1 -f "sha=$ACTION_SHA" --silent
+          fi
+          [[ "$(gh api "repos/$REPO/git/ref/tags/v1" --jq .object.sha)" == "$ACTION_SHA" ]]
