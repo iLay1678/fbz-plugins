@@ -68,7 +68,7 @@ tools/                        自动同步、生成、验签、远程验证与�
 
 ## 自动同步（推荐）
 
-市场仓库提供可复用的 GitHub Composite Action：`iLay1678/fbz-plugins@action-v1.0.0`。RE0 或其他插件工程发布正式 Release 后调用；建议在可信发行工作流中固定到经过验证的 Action commit SHA，更新时主动审查。不要从 PR、未审查分支、外部 Fork 触发有密钥的同步。
+市场仓库提供可复用的 GitHub Composite Action：`iLay1678/fbz-plugins@v1`。RE0 或其他插件工程发布正式 Release 后调用；`v1` 为经过 CI 验证的主版本 Tag；后续 v1 兼容更新经验证后提升该 Tag。需要完全不可变的引用时可使用具体版本 Tag 或 commit SHA。不要从 PR、未审查分支、外部 Fork 触发有密钥的同步。
 
 ### 一次性配置
 
@@ -82,7 +82,7 @@ tools/                        自动同步、生成、验签、远程验证与�
 
 ```yaml
 - name: Sync published plugin to FBZ marketplace
-  uses: iLay1678/fbz-plugins@action-v1.0.0
+  uses: iLay1678/fbz-plugins@v1
   with:
     plugin-id: top.ilay.re0
     release-tag: v1.2.3 # 换成刚刚已发布的稳定 tag，例如 needs.build.outputs.version
