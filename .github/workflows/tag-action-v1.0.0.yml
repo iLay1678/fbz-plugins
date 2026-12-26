@@ -1,0 +1,34 @@
+name: Tag verified reusable Action v1.0.0
+on:
+  push:
+    branches: [release-action/v1.0.0]
+    paths: [.github/workflows/tag-action-v1.0.0.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      TARGET: 28b8c90068343581d28ad7a6be7ef0e19df08055
+      SOURCE: 4bcfcb91d066849b801cdaa30195e698bc530f31
+      TREE: e50e3f7c9f448d05cf147799901f83f65087541e
+      TAG: action-v1.0.0
+    steps:
+      - name: Create immutable Action tag only after exact verified tree
+        run: |
+          set -euo pipefail
+          [[ "$REPO" == iLay1678/fbz-plugins ]]
+          [[ "$(gh api "repos/$REPO/branches/main" --jq .commit.sha)" == "$TARGET" ]]
+          for commit in "$TARGET" "$SOURCE"; do
+            [[ "$(gh api "repos/$REPO/git/commits/$commit" --jq .tree.sha)" == "$TREE" ]]
+          done
+          gh api "repos/$REPO/actions/runs/51964350523" | jq -e --arg source "$SOURCE" '.head_sha == $source and .status == "completed" and .conclusion == "success"'
+          if gh api "repos/$REPO/git/ref/tags/$TAG" --silent 2>/dev/null; then
+            echo "Tag already exists; refusing to overwrite."
+            exit 1
+          fi
+          gh api --method POST "repos/$REPO/git/refs" -f "ref=refs/tags/$TAG" -f "sha=$TARGET" --silent
+          [[ "$(gh api "repos/$REPO/git/ref/tags/$TAG" --jq .object.sha)" == "$TARGET" ]]
