@@ -1,0 +1,12 @@
+{
+  "format": "fbz-local-ed25519-signature-v1",
+  "pluginId": "top.ilay.re0",
+  "packageVersion": "1.4.0",
+  "zipSha256Hex": "4d14bc5b2855441b23eb4d267d061937fc0c97c844a2c3853df097914acd594a",
+  "manifestHashHex": "be595129211cff8cedf56f8937199add44f14209a2c3013fedb6d59b702b2ea6",
+  "manifestHashSource": "fbz-plugin-hub:raw-manifest",
+  "keyId": "pub-cb2d3bed028e",
+  "publicKeyHex": "8ac9b4aa3663fa8e8acde3916ce577c94c2c3b4433ecffc46c39f2e6b29f7405",
+  "envelope": "ed25519:pub-cb2d3bed028e:a87e85ce8bb2a9b8220d79ad317c861e505ac8bd31720088fc944eee61c683b815c3c66f0e321cf0d66c2999bceb809b359f059a62113e96dc883f6c2366d008",
+  "localVerification": true
+}
