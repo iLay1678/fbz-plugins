@@ -9,7 +9,7 @@
 | 方式 | 目录地址 |
 | --- | --- |
 | GitHub Raw（静态兼容源） | [v2/catalog.json](https://raw.githubusercontent.com/iLay1678/fbz-plugins/main/v2/catalog.json) |
-| Cloudflare Pages（完整目录签名） | 部署本仓库的 `site/` 后使用 `https://<你的 Pages 域名>/v2/catalog.json` |
+| Cloudflare Workers / Pages（完整目录签名） | 部署本仓库的 `site/` 后使用 `https://<你的站点域名>/v2/catalog.json` |
 
 在 FBZ **扩展中心 → 插件市场 → 市场源** 添加 HTTPS 目录地址，刷新目录，选择插件安装并按宿主流程审查、批准及启用。不同 FBZ 版本的按钮名称可能有差异。
 
@@ -44,6 +44,23 @@ pub-cb2d3bed028e:8ac9b4aa3663fa8e8acde3916ce577c94c2c3b4433ecffc46c39f2e6b29f740
 当前仓库同时准备了一个完整 Ed25519 签名目录快照，采用示例 Hub 的实际协议：
 `schemaVersion: "2.0"`、插件元数据、签名与吊销列表；目录签名消息为 `fbz-hub-catalog-v2\\n<SHA256>`（中间为真实换行）。完整签名快照的 `hub.publicKeyHex` 与响应头通过自验。
 
+### Cloudflare Workers Builds（现有 `fbz-plugins` Worker）
+
+在 Worker 的 Settings → Builds 中连接 `iLay1678/fbz-plugins`：
+
+| 设置 | 值 |
+| --- | --- |
+| 生产分支 | `main` |
+| 禁用构建 | 关闭 |
+| 构建命令 | 留空 |
+| 部署命令 | `npx wrangler deploy` |
+| 根目录 | `/`（仓库根目录，不是 `/site`） |
+| 构建监视路径 | `site/*` 与 `wrangler.jsonc` |
+
+仓库根目录的 `wrangler.jsonc` 指定现有 Worker 名称及 `site/` 静态资源目录，不需要 Worker 脚本或单独的构建步骤。Workers Static Assets 同样支持 `site/_headers` 中的目录签名和 CORS 响应头。若 Git 账户显示断开，先在 [GitHub 应用授权](https://github.com/settings/installations) 恢复 Cloudflare Workers & Pages 对仓库的权限并重新连接，然后部署。其他 Worker 名称需同步修改 Wrangler 的 `name`，不要误部署到其他服务。
+
+### Cloudflare Pages（可选）
+
 1. Cloudflare Pages 创建项目，连接本 GitHub 仓库，生产分支 `main`。
 2. Framework preset 选 None，不设置构建命令，输出目录 `site`。GitHub CI 已校验生成物。
 3. Deploy 后，使用 Pages 给出的域名或自行配置的域名 + `/v2/catalog.json` 作为 FBZ 市场源。
@@ -51,7 +68,7 @@ pub-cb2d3bed028e:8ac9b4aa3663fa8e8acde3916ce577c94c2c3b4433ecffc46c39f2e6b29f740
    部署后的站点首页同时提供插件展示、搜索与筛选、签名及权限详情、下载和目录地址复制。展示内容直接从同源 `/v2/catalog.json` 读取，新增插件无需手工修改网页。页面不代替 FBZ 的实际安装或可信发布者审批。
 4. 确认 HTTP 响应包含 `ETag`、`X-FBZ-Hub-Catalog-Sha256` 和 `X-FBZ-Hub-Signature`。仓库中的 `site/_headers` 为静态目录添加这些签名响应头和 CORS；部署后运行 `python3 tools/verify-url.py https://<实际域名>/v2/catalog.json` 验证签名及真实下载。
 
-参照 [FBZ 插件市场文档](https://doc.videohack.shop/operations/plugins-and-metadata)、[实际示例目录](https://fbz-plugin-hub-api.1129728041.workers.dev/v2/catalog.json) 和 [Cloudflare Pages 自定义响应头](https://developers.cloudflare.com/pages/configuration/headers/)。本仓库是静态分发源，`hub.apiBaseUrl` 为 null，不模拟评分、交易、登录或公开提交 API。尚未替用户创建 Cloudflare 项目或修改 DNS。
+参照 [FBZ 插件市场文档](https://doc.videohack.shop/operations/plugins-and-metadata)、[实际示例目录](https://fbz-plugin-hub-api.1129728041.workers.dev/v2/catalog.json) 和 [Cloudflare Pages 自定义响应头](https://developers.cloudflare.com/pages/configuration/headers/)。本仓库是静态分发源，`hub.apiBaseUrl` 为 null，不模拟评分、交易、登录或公开提交 API。Workers Builds 与 Pages 二选一即可；实际项目的 Git 授权及域名由 Cloudflare 控制台管理。
 
 ## 目录结构
 
@@ -107,7 +124,7 @@ tools/                        自动同步、生成、验签、远程验证与�
 
 Action 只下载上述具名附件并核对 GitHub Release 的大小与摘要；随后验签、检查 ZIP/manifest/native 二进制哈希、版本和发布者公钥，保留历史包。自动使用包含包的 commit SHA 构造不可变下载地址，更新市场元数据及原生平台，生成并签名两个目录与响应头。新包与对应目录通过同一次快速前进 push 提交至市场 `main`；新目录不会先于安装包发布。并发同步自动重试且不 force push；同版本同文件幂等，拒绝旧版本降级、同版本覆盖、匹配吊销或发布者换钥。若需要换钥或覆盖，请人工审查，不应绕过。
 
-Action outputs: `result`（`published` / `unchanged`）、`commit`（市场提交 SHA）、`version`。公开变化会触发市场 CI；如果已经连接 Cloudflare Pages，main 推送会触发部署。重跑失败的市场同步不应重新发布原插件。RE0 仓库已保留独立市场同步入口用于按 tag 补录。
+Action outputs: `result`（`published` / `unchanged`）、`commit`（市场提交 SHA）、`version`。公开变化会触发市场 CI；如果已正确连接 Cloudflare Workers Builds 或 Pages，main 中的站点更新会触发部署。重跑失败的市场同步不应重新发布原插件。RE0 仓库已保留独立市场同步入口用于按 tag 补录。
 
 ## 手动新增或更新插件（备用）
 

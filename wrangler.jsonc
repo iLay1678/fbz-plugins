@@ -1,0 +1,8 @@
+{
+  "name": "fbz-plugins",
+  "compatibility_date": "2026-12-27",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "none"
+  }
+}
