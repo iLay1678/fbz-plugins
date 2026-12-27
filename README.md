@@ -65,7 +65,7 @@ pub-cb2d3bed028e:8ac9b4aa3663fa8e8acde3916ce577c94c2c3b4433ecffc46c39f2e6b29f740
 2. Framework preset 选 None，不设置构建命令，输出目录 `site`。GitHub CI 已校验生成物。
 3. Deploy 后，使用 Pages 给出的域名或自行配置的域名 + `/v2/catalog.json` 作为 FBZ 市场源。
 
-   部署后的站点首页同时提供插件展示、搜索与筛选、签名及权限详情、下载和目录地址复制。展示内容直接从同源 `/v2/catalog.json` 读取，新增插件无需手工修改网页。页面不代替 FBZ 的实际安装或可信发布者审批。
+   部署后的站点首页采用目录优先布局，提供顶部搜索及订阅源复制、分类/运行环境/收费模式筛选、最新/口碑/名称排序、签名及权限详情和下载。口碑排序仅读取目录中实际评分，无评分类目不虚构评分。展示内容直接从同源 `/v2/catalog.json` 读取，新增插件无需手工修改网页。页面不代替 FBZ 的实际安装或可信发布者审批。
 4. 确认 HTTP 响应包含 `ETag`、`X-FBZ-Hub-Catalog-Sha256` 和 `X-FBZ-Hub-Signature`。仓库中的 `site/_headers` 为静态目录添加这些签名响应头和 CORS；部署后运行 `python3 tools/verify-url.py https://<实际域名>/v2/catalog.json` 验证签名及真实下载。
 
 参照 [FBZ 插件市场文档](https://doc.videohack.shop/operations/plugins-and-metadata)、[实际示例目录](https://fbz-plugin-hub-api.1129728041.workers.dev/v2/catalog.json) 和 [Cloudflare Pages 自定义响应头](https://developers.cloudflare.com/pages/configuration/headers/)。本仓库是静态分发源，`hub.apiBaseUrl` 为 null，不模拟评分、交易、登录或公开提交 API。Workers Builds 与 Pages 二选一即可；实际项目的 Git 授权及域名由 Cloudflare 控制台管理。
