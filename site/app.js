@@ -182,8 +182,8 @@ function renderFacets(){
     }
   }
 }
-function filterRating(p){const r=p.rating;return Number.isFinite(r?.average)&&Number.isSafeInteger(r?.count)&&r.count>0?r.average:-1;}
-function filterCount(p){const count=p.rating?.count;return Number.isSafeInteger(count)&&count>0?count:0;}
+function filterRating(p){const r=p.rating;return Number.isFinite(r?.average)&&r.average>=0&&r.average<=5&&Number.isSafeInteger(r?.count)&&r.count>0?r.average:-1;}
+function filterCount(p){return filterRating(p)>=0?p.rating.count:0;}
 function sortPlugins(a,b){
   if(state.sort==="name")return a.name.localeCompare(b.name,"zh-CN");
   if(state.sort==="rating"){
@@ -200,8 +200,8 @@ function pluginTags(p){
 }
 function pluginRating(p){
   // A score of 0 with no votes is not a rating. Only display a catalog-provided real count.
-  const count=p.rating?.count, average=p.rating?.average;
-  return Number.isFinite(count)&&count>0&&Number.isFinite(average) ? average.toFixed(1)+" / 5（"+count+" 条）" :"暂无评分";
+  const count=filterCount(p), average=filterRating(p);
+  return count>0 ? average.toFixed(1)+" / 5（"+count+" 条）" :"暂无评分";
 }
 function isRevoked(p) {
   // Keep revocations visible. Block downloads for explicit matching IDs, versions,
