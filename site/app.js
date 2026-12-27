@@ -65,7 +65,15 @@ async function copy(value, input=null){
   }
 }
 
-const sourceUrl=new URL(catalogPath,location.href).href;
+const rawSource="https://raw.githubusercontent.com/iLay1678/fbz-plugins/main/v2/catalog.json";
+const host=location.hostname.toLowerCase();
+const isLocal=host==="localhost"||host.endsWith(".localhost")||/^127\./.test(host)||host==="[::1]"||host==="::1";
+const useSignedSource=location.protocol==="https:"&&!isLocal;
+const sourceUrl=useSignedSource?new URL(catalogPath,location.origin).href:rawSource;
+if(!useSignedSource){
+  $("source-label").textContent="GitHub Raw 兼容源";
+  $("source-help").textContent="当前为本地或非 HTTPS 预览；此兼容源无目录签名响应头。";
+}
 $("source-url").value=sourceUrl;
 $("copy-source").addEventListener("click",()=>copy(sourceUrl,$("source-url")));
 $("copy-install").addEventListener("click",()=>copy(sourceUrl,$("source-url")));
