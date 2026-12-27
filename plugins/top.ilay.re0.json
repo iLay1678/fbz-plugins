@@ -33,10 +33,10 @@
     "activationType": "none",
     "trialAvailable": false
   },
-  "package": "packages/top.ilay.re0/1.4.0/top.ilay.re0-1.4.0.zip",
-  "downloadUrl": "https://raw.githubusercontent.com/iLay1678/fbz-plugins/ccf49a405a4f3f5b883a7e764a3162fea89de630/packages/top.ilay.re0/1.4.0/top.ilay.re0-1.4.0.zip",
+  "package": "packages/top.ilay.re0/1.4.1/top.ilay.re0-1.4.1.zip",
+  "downloadUrl": "https://raw.githubusercontent.com/iLay1678/fbz-plugins/48ad0141b16318a56751c95772d7ab5b2ab8b08b/packages/top.ilay.re0/1.4.1/top.ilay.re0-1.4.1.zip",
   "release": {
-    "publishedAt": "2026-12-27T02:25:24Z",
-    "changelog": "Telegram 增加 TMDB 影片介绍与 RE0 分享大小、分辨率、片源和字幕详情，支持分页、短编号可复制命令及点击 115 链接；FBZ 设置页新增命令说明，保持积分二次确认和原有授权。"
+    "publishedAt": "2026-12-27T03:12:23Z",
+    "changelog": "修复 TMDB 片名搜索：仅使用 32 位 TMDB v3 API Key，通过官方 api_key 参数鉴权；保留已保存的配置，兼容宿主下发代理并提示具体 HTTP 或网络错误。"
   }
 }

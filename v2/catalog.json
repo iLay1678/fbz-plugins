@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.0",
-  "generatedAt": "2026-12-27T02:25:45Z",
+  "generatedAt": "2026-12-27T03:12:54Z",
   "hub": {
     "id": "top.ilay.fbz-plugins",
     "name": "iLay FBZ 插件市场",
@@ -15,8 +15,8 @@
     {
       "id": "top.ilay.re0",
       "name": "iLay RE0 资源助手（原生）",
-      "version": "1.4.0",
-      "description": "iLay RE0 原生 Rust 托管插件。FBZ 内配置授权、定时签到及宿主通知推送；Telegram 搜索新增 TMDB 影片简介、分享大小、分辨率、片源、字幕详情、分页与短编号复制解锁，保留积分二次确认。",
+      "version": "1.4.1",
+      "description": "iLay RE0 原生 Rust 托管插件。FBZ 内配置授权、定时签到及宿主通知推送；Telegram 搜索新增 TMDB 影片简介、分享大小、分辨率、片源、字幕详情、分页与短编号复制解锁，保留积分二次确认；TMDB 使用 32 位 API Key，支持宿主下发代理并提示具体查询错误。",
       "author": "iLay1678",
       "permissions": [
         {
@@ -33,9 +33,9 @@
         }
       ],
       "iconUrl": null,
-      "downloadUrl": "https://raw.githubusercontent.com/iLay1678/fbz-plugins/ccf49a405a4f3f5b883a7e764a3162fea89de630/packages/top.ilay.re0/1.4.0/top.ilay.re0-1.4.0.zip",
-      "checksumSha256": "4d14bc5b2855441b23eb4d267d061937fc0c97c844a2c3853df097914acd594a",
-      "signature": "ed25519:pub-cb2d3bed028e:a87e85ce8bb2a9b8220d79ad317c861e505ac8bd31720088fc944eee61c683b815c3c66f0e321cf0d66c2999bceb809b359f059a62113e96dc883f6c2366d008",
+      "downloadUrl": "https://raw.githubusercontent.com/iLay1678/fbz-plugins/48ad0141b16318a56751c95772d7ab5b2ab8b08b/packages/top.ilay.re0/1.4.1/top.ilay.re0-1.4.1.zip",
+      "checksumSha256": "27b7801146c200ec5f49aea1fd5aa8fb11429407ede3112b458a5703b5ffb04e",
+      "signature": "ed25519:pub-cb2d3bed028e:e9eef035265e4588f5f85b733f3e54fe33d6f816c7c00f2955c77a3db0cc9da3ecf1f34d717fbc29feb5e1951ba33aef53ec162c7a5843465643298964f7a002",
       "category": "automation",
       "tags": [
         "RE0",
@@ -87,9 +87,9 @@
         "currentVersionCount": 0
       },
       "release": {
-        "publishedAt": "2026-12-27T02:25:24Z",
-        "sizeBytes": 3240294,
-        "changelog": "Telegram 增加 TMDB 影片介绍与 RE0 分享大小、分辨率、片源和字幕详情，支持分页、短编号可复制命令及点击 115 链接；FBZ 设置页新增命令说明，保持积分二次确认和原有授权。"
+        "publishedAt": "2026-12-27T03:12:23Z",
+        "sizeBytes": 3278230,
+        "changelog": "修复 TMDB 片名搜索：仅使用 32 位 TMDB v3 API Key，通过官方 api_key 参数鉴权；保留已保存的配置，兼容宿主下发代理并提示具体 HTTP 或网络错误。"
       }
     }
   ]
