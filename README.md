@@ -17,26 +17,27 @@ GitHub Raw 不提供 `X-FBZ-Hub-Signature` 或 `X-FBZ-Hub-Catalog-Sha256` 响应
 
 ## 插件
 
-| 插件 | 版本 | 类型 | 平台 | 下载 |
-| --- | --- | --- | --- | --- |
-| iLay RE0 资源助手（原生） | 1.2.2 | 自动化 / 原生 Rust HTTP | Linux AMD64、ARM64 | [已签名 ZIP](https://raw.githubusercontent.com/iLay1678/fbz-plugins/main/packages/top.ilay.re0/1.2.2/top.ilay.re0-1.2.2.zip) · [独立签名](packages/top.ilay.re0/1.2.2/top.ilay.re0-1.2.2.sig.txt) · [校验和](packages/top.ilay.re0/1.2.2/SHA256SUMS.txt) |
+| 插件 | 当前版本 | 类型与平台 | 发行文件 |
+| --- | --- | --- | --- |
+| iLay RE0 资源助手（原生） | [实时目录 JSON](v2/catalog.json) | 自动化 / 原生 Rust HTTP；Linux AMD64、ARM64 | [全部签名版本](packages/top.ilay.re0/) |
+
+站点直接从签名目录读取当前版本、更新说明、权限、发布者及下载地址，发行流程自动维护，无需手动改写 README 的版本号。
 
 ### RE0 资源助手
 
-- 普通签到（默认）、可选赌狗签到（可能扣积分）、积分查询。
-- 通过 FBZ 配置和现有 Telegram Bot 搜索 115 分享资源、二次确认解锁并显示分享链接和访问码；不执行转存、挂载或下载。
-- 默认 RE0 地址为 `https://re0.ilay.workers.dev`，管理员可配置自己信任的兼容服务 HTTPS origin，另可选 TMDB 片名搜索。目录 `allowedHosts` 列出默认和可选 API 域名，不表示原生进程受到操作系统域名沙箱；自定义 origin 会改变实际出站目标。
-- 市场运行时分类为 `http-sidecar` / `host_process`，实际清单是 `runtime:http` + `exec.kind:native`，含两个静态 Rust 二进制。需要 FBZ 支持第三方原生托管；不额外运行 Node 或独立容器。若目标实例要求独立 Sidecar 或不支持该原生包，请不要关闭安全限制。
-- 通过 `/re0_setup` 应用配置，`/re0_diag` 检查 Telegram 权限；`/re0_search movie 62331` 或 `/re0_search tv 62331` 可按媒体类型和 TMDB ID 搜索。需要手动输入令牌或安全可访问的授权回环网页；首次使用必须通过 RE0 授权。网页需要安全转发，不能暴露不安全端口。详细安装及使用参考 [FBZ 开发文档](https://doc.videohack.shop/developers/)。
-- 本仓库发布信息不宣称源码公开或经过第三方安全审计；未虚构评分或未经验证的具体 FBZ 兼容版本。
+- 普通签到（默认）与可选赌狗签到（可能扣积分）；使用 FBZ 插件配置，具体授权、通知与操作能力以安装版本的签名清单和页面提示为准。
+- 支持 115 分享资源查询及积分二次确认解锁；不执行转存、挂载或下载。搜索入口及兼容能力按当前发行版本说明使用。
+- 默认 RE0 地址为 `https://re0.ilay.workers.dev`，管理员可配置自己信任的兼容服务 HTTPS origin。目录 `allowedHosts` 列出默认和可选 API 域名，不代表原生进程具有操作系统域名沙箱；自定义 origin 会改变实际出站目标。
+- 市场运行时分类为 `http-sidecar` / `host_process`，实际清单为 `runtime:http` + `exec.kind:native`，包含两个静态 Rust 二进制。需确认 FBZ 支持第三方原生托管，不额外部署 Node.js 或独立容器。请不要关闭 FBZ 的安全验签和审批限制。
+- 本仓库不宣称源代码公开、官方背书或独立安全审计。未虚构评分或未验证的具体 FBZ 兼容版本。
 
-**手动安装：** 也可以下载原 ZIP 和对应签名文本，使用 FBZ 本地上传，保留原有验签、批准和启用设置。首次使用可信发布者公钥时，在现有 `PLUGIN_TRUSTED_SIGNATURE_KEYS` 中追加（不要覆盖其他公钥）：
+**手动安装：** 从 [版本归档](packages/top.ilay.re0/) 下载同一版本的原始 ZIP、独立签名和校验文件。在 FBZ 本地上传，保留原有验签、批准和启用设置。首次使用可信发布者公钥时，在现有 `PLUGIN_TRUSTED_SIGNATURE_KEYS` 中追加（不要覆盖其他公钥）：
 
 ```
 pub-cb2d3bed028e:8ac9b4aa3663fa8e8acde3916ce577c94c2c3b4433ecffc46c39f2e6b29f7405
 ```
 
-原发行 ZIP 及三个签名/校验文件与已发布版本的 SHA-256 完全一致。本次没有重新打包或修改插件清单，不使用真实 RE0 凭据、不签到、不扣积分。
+自动同步只分发原发行 ZIP 和对应签名/校验文件，不重新压缩或修改包。验证使用模拟服务，不使用真实 RE0 凭据、不消耗积分。
 
 ## 完整签名目录部署（推荐）
 
