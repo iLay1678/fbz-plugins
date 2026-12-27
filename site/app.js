@@ -2,14 +2,14 @@
 
 const catalogPath = "/v2/catalog.json";
 const $ = (id) => document.getElementById(id);
-const categories = {storage:"存储",metadata:"刮削 / 元数据",subtitle:"字幕",danmaku:"弹幕",automation:"自动化",notification:"通知",utility:"实用工具",music:"音乐",online:"在线资源"};
+const categories = {storage:"网盘存储",metadata:"元数据刮削",subtitle:"字幕引擎",danmaku:"弹幕源",music:"在线音乐",lyrics:"歌词",notification:"推送通知",automation:"自动化",utility:"实用工具",online:"在线资源"};
 const runtimes = {"http-sidecar":"HTTP Sidecar","http":"HTTP","node":"Node.js","native":"原生","native-rust":"原生 Rust","wasm":"WebAssembly","wasi":"WASI"};
 const platformLabels = {"x86_64-unknown-linux-gnu":"Linux AMD64","aarch64-unknown-linux-gnu":"Linux ARM64","x86_64-unknown-linux-musl":"Linux AMD64 (musl)","aarch64-unknown-linux-musl":"Linux ARM64 (musl)",any:"通用","linux-amd64":"Linux AMD64","linux-arm64":"Linux ARM64"};
 const auditLabels = {unverified:"未独立审计",verified:"已审计",community_reviewed:"社区评审",ci_reproducible:"CI 可复现"};
 const pricingLabels = {free:"免费",donation:"赞助",freemium:"基础免费",paid_external:"外部付费"};
 const sandboxLabels = {host_process:"宿主进程",sandboxed:"沙箱",wasm:"WebAssembly"};
 
-const state = {plugins:[], status:"loading", revocations:[], error:"", epoch:0, previousFocus:null};
+const state = {plugins:[], sort:"latest", status:"loading", revocations:[], error:"", epoch:0, previousFocus:null};
 let toastTimeout;
 
 function el(tag, className, value) {
@@ -60,7 +60,7 @@ async function copy(value, input=null){
     }
     showToast("已复制到剪贴板");
   } catch {
-    if(input){input.focus();input.select();showToast("未能自动复制，已选中地址，请手动复制。");}
+    if(input){input.focus();const range=document.createRange();range.selectNodeContents(input);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);showToast("未能自动复制，已选中地址，请手动复制。");}
     else showToast("未能自动复制，请选中文本手动复制。");
   }
 }
@@ -74,9 +74,10 @@ if(!useSignedSource){
   $("source-label").textContent="GitHub Raw 兼容源";
   $("source-help").textContent="当前为本地或非 HTTPS 预览；此兼容源无目录签名响应头。";
 }
-$("source-url").value=sourceUrl;
-$("copy-source").addEventListener("click",()=>copy(sourceUrl,$("source-url")));
-$("copy-install").addEventListener("click",()=>copy(sourceUrl,$("source-url")));
+$("source-display").textContent=sourceUrl;
+$("copy-source").addEventListener("click",()=>copy(sourceUrl,$("source-display")));
+$("copy-top").addEventListener("click",()=>copy(sourceUrl,$("source-display")));
+$("copy-install").addEventListener("click",()=>copy(sourceUrl,$("source-display")));
 
 function savedTheme(){ try { return localStorage.getItem("ilay-fbz-theme"); }catch{return null;} }
 function applyTheme(current) {
@@ -89,7 +90,7 @@ function applyTheme(current) {
   toggle.innerHTML=dark
     ? '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
     : '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.8 14.1A8.9 8.9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  document.querySelector('meta[name="theme-color"]').content=dark?"#111c18":"#f7f9f6";
+  document.querySelector('meta[name="theme-color"]').content=dark?"#111815":"#f5f7f6";
 }
 const systemTheme=window.matchMedia("(prefers-color-scheme: dark)");
 const initial=savedTheme();
@@ -151,16 +152,46 @@ function validateCatalog(data){
     ids.add(plugin.id);
   }
 }
+const facetDefinitions = [
+  {id:"category",list:"category-list",key:p=>p.category,labels:categories,all:"全部插件",fixed:Object.keys(categories),counts:true},
+  {id:"runtime",list:"runtime-list",key:p=>p.runtime,labels:runtimes,all:"全部环境"},
+  {id:"pricing-filter",list:"pricing-list",key:p=>p.pricing?.model,labels:pricingLabels,all:"全部价格",fixed:Object.keys(pricingLabels)}
+];
 function updateFacets(){
-  for(const [id,key,map,placeholder] of [["category","category",categories,"全部分类"],["runtime","runtime",runtimes,"全部运行时"]]){
-    const select=$(id),previous=select.value;
-    const values=[...new Set(state.plugins.map(p=>p[key]).filter(v=>typeof v==="string"&&v))];
-    select.replaceChildren(new Option(placeholder,""));
-    values.sort((a,b)=>label(map,a).localeCompare(label(map,b),"zh-CN")).forEach(v=>select.add(new Option(label(map,v),v)));
-    if(values.includes(previous))select.value=previous;
+  for(const facet of facetDefinitions){
+    const select=$(facet.id),previous=select.value;
+    const values=[...new Set([...(facet.fixed||[]),...state.plugins.map(facet.key).filter(v=>typeof v==="string"&&v)])];
+    select.replaceChildren(new Option(facet.all,""));
+    values.forEach(v=>select.add(new Option(label(facet.labels,v),v)));
+    if(values.includes(previous)) select.value=previous;
+  }
+  renderFacets();
+}
+function renderFacets(){
+  for(const facet of facetDefinitions){
+    const select=$(facet.id),list=$(facet.list),selected=select.value;
+    list.replaceChildren();
+    for(const option of select.options){
+      const value=option.value,button=el("button","facet-button");
+      button.type="button";button.setAttribute("aria-pressed",String(value===selected));
+      if(facet.id==="runtime" && value) button.append(el("i","runtime-dot"));
+      button.append(el("span","",option.textContent));
+      if(facet.counts)button.append(el("small","facet-count",state.status==="ready" ? String(value?state.plugins.filter(p=>facet.key(p)===value).length:state.plugins.length):"—"));
+      button.addEventListener("click",()=>{select.value=value;render();list.querySelector('[aria-pressed="true"]')?.focus();});
+      list.append(button);
+    }
   }
 }
-
+function filterRating(p){const r=p.rating;return Number.isFinite(r?.average)&&r.average>=0&&r.average<=5&&Number.isSafeInteger(r?.count)&&r.count>0?r.average:-1;}
+function filterCount(p){return filterRating(p)>=0?p.rating.count:0;}
+function sortPlugins(a,b){
+  if(state.sort==="name")return a.name.localeCompare(b.name,"zh-CN");
+  if(state.sort==="rating"){
+    const diff=filterRating(b)-filterRating(a)||filterCount(b)-filterCount(a);
+    if(diff)return diff;
+  }
+  return (Date.parse(b.release?.publishedAt)||0)-(Date.parse(a.release?.publishedAt)||0)||a.name.localeCompare(b.name,"zh-CN");
+}
 function pluginPlatforms(p){
   return arr(p.compatibility?.platforms).map(v=>label(platformLabels,v)).join("、") || "未声明";
 }
@@ -169,8 +200,8 @@ function pluginTags(p){
 }
 function pluginRating(p){
   // A score of 0 with no votes is not a rating. Only display a catalog-provided real count.
-  const count=p.rating?.count, average=p.rating?.average;
-  return Number.isFinite(count)&&count>0&&Number.isFinite(average) ? average.toFixed(1)+" / 5（"+count+" 条）" :"暂无评分";
+  const count=filterCount(p), average=filterRating(p);
+  return count>0 ? average.toFixed(1)+" / 5（"+count+" 条）" :"暂无评分";
 }
 function isRevoked(p) {
   // Keep revocations visible. Block downloads for explicit matching IDs, versions,
@@ -200,15 +231,19 @@ function makeCard(p){
   icon.setAttribute("aria-hidden","true");
   // Render a simple text monogram rather than loading remote icon URLs.
   icon.textContent=p.id.split(".").at(-1).replace(/[^a-zA-Z0-9]/g,"").slice(0,3).toUpperCase()||"FBZ";
-  const text=el("div","card-top-text");text.append(el("h3","",p.name),el("span","plugin-id",p.id));
-  top.append(icon,text,el("span","version","v"+p.version));
+  const text=el("div","card-top-text");const title=el("h3"),titleButton=el("button","card-title-button",p.name);
+  titleButton.type="button";titleButton.addEventListener("click",()=>openDetails(p));title.append(titleButton,el("span","version","v"+p.version));
+  text.append(title,el("span","plugin-id",p.id));
+  const rating=el("span","rating-badge",filterCount(p)?"★ "+filterRating(p).toFixed(1)+" · "+filterCount(p):"☆ —");
+  rating.title=pluginRating(p);rating.setAttribute("aria-label",pluginRating(p));
+  top.append(icon,text,rating);
   article.append(top,el("p","plugin-desc",string(p.description,"暂无描述")));
   const tags=el("div","tags");tags.append(el("span","tag emphasis",label(categories,p.category)));
   for(const tag of pluginTags(p))tags.append(el("span","tag",tag));
   if(isRevoked(p))tags.append(el("span","tag warning","目录已吊销"));
   article.append(tags);
   const meta=el("div","card-meta");
-  appendMeta(meta,"运行时",label(runtimes,p.runtime));
+  appendMeta(meta,"运行环境",label(sandboxLabels,p.security?.sandboxLevel)+" · "+label(runtimes,p.runtime));
   appendMeta(meta,"兼容平台",pluginPlatforms(p));
   appendMeta(meta,"发布者",string(p.publisher?.handle,string(p.author)));
   appendMeta(meta,"更新日期",dateLabel(p.release?.publishedAt));
@@ -231,29 +266,31 @@ function setEmpty(title,message,actionText,action){
   const b=$("empty-action");b.hidden=!actionText;b.textContent=actionText||"";b.onclick=action||null;
   $("empty-state").hidden=false;$("plugin-grid").replaceChildren();
 }
-function clearFilters(){$("search").value="";$("category").value="";$("runtime").value="";render();}
+function clearFilters(){$("search").value="";for(const f of facetDefinitions)$(f.id).value="";render();}
 function render(){
+  renderFacets();
   const grid=$("plugin-grid");grid.setAttribute("aria-busy",state.status==="loading"?"true":"false");
   $("empty-state").hidden=true;grid.replaceChildren();
   if(state.status==="loading"){
-    $("result-count").textContent="正在获取目录...";
+    $("result-count").textContent="—";$("result-summary").textContent="正在获取目录…";
     setEmpty("正在加载插件","请稍候，正在从市场源读取真实数据。","",null);
     return;
   }
   if(state.status==="error"){
-    $("result-count").textContent="读取失败";
+    $("result-count").textContent="—";$("result-summary").textContent="读取失败";
     setEmpty("暂时无法读取目录",state.error||"请检查网络连接或稍后重试。","重试",loadCatalog);
     return;
   }
   const query=$("search").value.trim().toLocaleLowerCase();
-  const category=$("category").value,runtime=$("runtime").value;
+  const category=$("category").value,runtime=$("runtime").value,pricing=$("pricing-filter").value;
   const plugins=state.plugins.filter(p=>{
     const search= [p.id,p.name,p.description,p.author,p.publisher?.handle,p.category,label(categories,p.category),
       p.runtime,label(runtimes,p.runtime),pluginPlatforms(p),...pluginTags(p)].filter(v=>typeof v==="string").join("\n").toLocaleLowerCase();
-    return (!query || query.split(/\s+/).every(w=>search.includes(w)))&&(!category||p.category===category)&&(!runtime||p.runtime===runtime);
-  }).sort((a,b)=>(Date.parse(b.release?.publishedAt)||0)-(Date.parse(a.release?.publishedAt)||0)||a.name.localeCompare(b.name,"zh-CN"));
-  $("result-count").textContent="显示 "+plugins.length+" / "+state.plugins.length+" 个插件";
-  grid.classList.toggle("single",plugins.length===1);
+    return (!query || query.split(/\s+/).every(w=>search.includes(w)))&&(!category||p.category===category)&&(!runtime||p.runtime===runtime)&&(!pricing||p.pricing?.model===pricing);
+  }).sort(sortPlugins);
+  $("catalog-title").textContent=query?"搜索结果":category?label(categories,category):"全部插件";
+  $("result-count").textContent=String(plugins.length);
+  $("result-summary").textContent="显示 "+plugins.length+" / "+state.plugins.length+" 个插件";
   if(!state.plugins.length) {
     setEmpty("暂无已收录插件","当前目录还没有插件，后续发布会在这里自动显示。","刷新目录",loadCatalog);
   }else if(!plugins.length){
@@ -320,7 +357,7 @@ $("plugin-dialog").addEventListener("click",e=>{if(e.target===$("plugin-dialog")
 async function loadCatalog(){
   const epoch=++state.epoch;
   state.status="loading";state.plugins=[];state.revocations=[];state.error="";
-  $("plugin-count").textContent="—";$("hero-date").textContent="—";
+  $("plugin-count").textContent="—";$("publisher-count").textContent="—";$("rating-count").textContent="—";$("hero-date").textContent="—";
   $("hero-protocol").textContent="v2 目录";
   $("reload").disabled=true;
   setStatus("loading","正在获取目录","正在读取目录快照及响应头。");
@@ -337,6 +374,8 @@ async function loadCatalog(){
     if(epoch!==state.epoch)return;
     state.plugins=data.plugins;state.revocations=data.revocations;state.status="ready";
     $("plugin-count").textContent=String(data.plugins.length);
+    $("publisher-count").textContent=String(new Set(data.plugins.map(p=>p.publisher?.publicKeyHex||p.publisher?.handle||p.author).filter(v=>typeof v==="string"&&v)).size);
+    $("rating-count").textContent=String(data.plugins.reduce((sum,p)=>sum+filterCount(p),0));
     $("hero-date").textContent=dateLabel(data.generatedAt);
     $("hero-protocol").textContent="v"+data.schemaVersion+" · JSON";
     setStatus(integrity.level,integrity.message,integrity.note);
@@ -354,5 +393,19 @@ async function loadCatalog(){
 $("search").addEventListener("input",render);
 $("category").addEventListener("change",render);
 $("runtime").addEventListener("change",render);
+$("pricing-filter").addEventListener("change",render);
+$("reset-filters").addEventListener("click",clearFilters);
+for(const button of document.querySelectorAll("[data-sort]")){
+  button.addEventListener("click",()=>{state.sort=button.dataset.sort;for(const b of document.querySelectorAll("[data-sort]"))b.setAttribute("aria-pressed",String(b===button));render();});
+}
+document.addEventListener("keydown",event=>{
+  if(event.key!=="/"||event.ctrlKey||event.metaKey||event.altKey||$("plugin-dialog").open||event.target.matches("input,textarea,select,[contenteditable]"))return;
+  event.preventDefault();$("search").focus();
+});
+for(const target of [$("install"),$("trust")]){
+  for(const link of document.querySelectorAll('a[href="#'+target.id+'"]'))link.addEventListener("click",()=>{target.open=true;});
+  if(location.hash==="#"+target.id)target.open=true;
+}
+updateFacets();
 $("reload").addEventListener("click",loadCatalog);
 loadCatalog();
