@@ -33,10 +33,10 @@
     "activationType": "none",
     "trialAvailable": false
   },
-  "package": "packages/top.ilay.re0/1.3.0/top.ilay.re0-1.3.0.zip",
-  "downloadUrl": "https://raw.githubusercontent.com/iLay1678/fbz-plugins/f91c8707aedab57d54908ac1db5d559a91b8ccd9/packages/top.ilay.re0/1.3.0/top.ilay.re0-1.3.0.zip",
+  "package": "packages/top.ilay.re0/1.4.0/top.ilay.re0-1.4.0.zip",
+  "downloadUrl": "https://raw.githubusercontent.com/iLay1678/fbz-plugins/ccf49a405a4f3f5b883a7e764a3162fea89de630/packages/top.ilay.re0/1.4.0/top.ilay.re0-1.4.0.zip",
   "release": {
-    "publishedAt": "2026-12-27T01:25:25Z",
-    "changelog": "FBZ 内置全局配置自动同步、普通/赌狗签到及宿主通知推送，不依赖 Telegram；移除独立网页，Bot 查询和解锁仍可选。"
+    "publishedAt": "2026-12-27T02:25:24Z",
+    "changelog": "Telegram 增加 TMDB 影片介绍与 RE0 分享大小、分辨率、片源和字幕详情，支持分页、短编号可复制命令及点击 115 链接；FBZ 设置页新增命令说明，保持积分二次确认和原有授权。"
   }
 }
