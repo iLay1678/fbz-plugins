@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.0",
-  "generatedAt": "2026-12-26T14:36:00Z",
+  "generatedAt": "2026-12-27T01:25:42Z",
   "hub": {
     "id": "top.ilay.fbz-plugins",
     "name": "iLay FBZ 插件市场",
@@ -15,8 +15,8 @@
     {
       "id": "top.ilay.re0",
       "name": "iLay RE0 资源助手（原生）",
-      "version": "1.2.2",
-      "description": "iLay RE0（ilay.top）原生 Rust 托管版。自动签到（普通签到/赌狗签到）、115 资源查询、二次确认解锁及分享链接；不执行转存。",
+      "version": "1.3.0",
+      "description": "iLay RE0 原生 Rust 托管插件。FBZ 内配置授权、定时签到及宿主通知推送，无需 Telegram；资源查询与解锁仍可选用已有 Bot。",
       "author": "iLay1678",
       "permissions": [
         {
@@ -26,12 +26,16 @@
         {
           "key": "admin.menu",
           "reason": "FBZ 内置管理配置页"
+        },
+        {
+          "key": "notification.send",
+          "reason": "向管理员配置的 FBZ 逻辑通知频道提交自动签到结果，不包含令牌、分享链接或访问码。"
         }
       ],
       "iconUrl": null,
-      "downloadUrl": "https://raw.githubusercontent.com/iLay1678/fbz-plugins/264b5e4ae6022f0b200e3a8a111343f8ff646d3c/packages/top.ilay.re0/1.2.2/top.ilay.re0-1.2.2.zip",
-      "checksumSha256": "74abb7fbee5a0067f0169bfd3dfa4a7de029d66255b1385c2da11dbb64795b63",
-      "signature": "ed25519:pub-cb2d3bed028e:9f52cdce2e3a92fd54dbdc329bc639c604a5c7789e0a5b08d68fe787daa0eff979f855e0f32a0f2b56e357762d2b88955a2911d6845131208acf12f80f48410d",
+      "downloadUrl": "https://raw.githubusercontent.com/iLay1678/fbz-plugins/f91c8707aedab57d54908ac1db5d559a91b8ccd9/packages/top.ilay.re0/1.3.0/top.ilay.re0-1.3.0.zip",
+      "checksumSha256": "afa5d3f50abcc93020ceb088c6a8b110dc9db3b1a72bf9b3cade64720c7eccde",
+      "signature": "ed25519:pub-cb2d3bed028e:2d48933b3c9cb557ee10af1993e7c36aa5805e37672046f43f9112fe35498cff99ea5790302178b267926030c9471f6e37f81f84c17536d4a58fbe18eca2ad0a",
       "category": "automation",
       "tags": [
         "RE0",
@@ -83,9 +87,9 @@
         "currentVersionCount": 0
       },
       "release": {
-        "publishedAt": "2026-12-24T12:45:17Z",
-        "sizeBytes": 3224936,
-        "changelog": "兼容 FBZ Telegram 指令的数组、字符串及原始文本参数；保留普通签到/赌狗签到、115 资源查询、积分限额及确认解锁，显示分享链接与访问码，不转存。"
+        "publishedAt": "2026-12-27T01:25:25Z",
+        "sizeBytes": 3207548,
+        "changelog": "FBZ 内置全局配置自动同步、普通/赌狗签到及宿主通知推送，不依赖 Telegram；移除独立网页，Bot 查询和解锁仍可选。"
       }
     }
   ]
