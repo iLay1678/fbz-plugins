@@ -1,3 +1,89 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>iLay FBZ 插件市场</title>
-<body><main><h1>iLay FBZ 插件市场</h1><p>维护者 iLay1678 · <a href="https://ilay.top">ilay.top</a></p><p>将 <a href="/v2/catalog.json">v2/catalog.json</a> 作为 FBZ 插件市场源添加。</p><p><a href="https://github.com/iLay1678/fbz-plugins">仓库、安装说明及签名</a></p></main></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="iLay 维护的 FBZ 社区插件分发中心。发现插件，检查版本、权限和签名，添加市场源。">
+  <meta name="theme-color" content="#eff7f4">
+  <title>iLay · FBZ 插件市场</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#plugins">跳转到插件目录</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="iLay FBZ 插件市场首页">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M8 13.3 18 7l10 6.3v9.4L18 29 8 22.7v-9.4Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m8 13 10 6.3L28 13m-10 6.3V29M13 10l10 6.3" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+        <span><b>iLay</b><small>FBZ PLUGINS</small></span>
+      </a>
+      <nav aria-label="主导航">
+        <a href="#plugins">插件目录</a><a href="#install">安装指南</a><a href="#trust">安全与信任</a>
+      </nav>
+      <div class="header-actions">
+        <a class="github-link" href="https://github.com/iLay1678/fbz-plugins" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库（新窗口）"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.82c.56.1.77-.25.77-.54v-2.14c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.4-1.22.72-1.5-2.5-.29-5.12-1.25-5.12-5.55 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.16a10.7 10.7 0 0 1 5.61 0C17 5 17.95 5.3 17.95 5.3c.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.31-2.63 5.25-5.13 5.54.4.35.76 1.03.76 2.08v3.16c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg><span>GitHub</span></a>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="切换浅色或深色模式" title="切换浅色或深色模式"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.8 14.1A8.9 8.9 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="status-dot"></span> 社区插件 · INDEPENDENT HUB</span>
+          <h1 id="page-title">让 FBZ，<br>更<span class="accent">得心应手。</span></h1>
+          <p>由 <a href="https://ilay.top" target="_blank" rel="noopener noreferrer">iLay</a> 维护的扩展分发中心。<br class="hero-break">发现社区插件，了解每个版本的能力、权限与签名。</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#plugins">浏览插件 <span aria-hidden="true">↘</span></a>
+            <a class="button quiet" href="#install">如何安装 <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="实际目录信息">
+          <div class="panel-top"><span><span class="tiny-square"></span> 市场源</span><span id="hero-protocol" class="mono">v2 目录</span></div>
+          <div class="hub-art" aria-hidden="true">
+            <svg viewBox="0 0 310 151" fill="none"><defs><pattern id="dots" x="0" y="0" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="currentColor" opacity=".21"/></pattern><linearGradient id="cube" x1="110" y1="30" x2="203" y2="130" gradientUnits="userSpaceOnUse"><stop stop-color="#d8ffbd"/><stop offset="1" stop-color="#66d3a5"/></linearGradient></defs><rect width="310" height="151" fill="url(#dots)" opacity=".62"/><path d="M25 77h62m136 0h65M54 45v64m201-64v64" stroke="currentColor" stroke-opacity=".28" stroke-dasharray="3 4"/><circle cx="54" cy="77" r="19" stroke="currentColor" stroke-opacity=".23"/><circle cx="255" cy="77" r="19" stroke="currentColor" stroke-opacity=".23"/><path d="m47 77 5 5 9-11m187 6 5 5 9-11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="155" cy="138" rx="65" ry="8" fill="#0b573c" opacity=".1"/><path d="m155 16 65 37v58l-65 37-65-37V53l65-37Z" fill="currentColor" opacity=".045" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="4 7"/><path d="m155 20 55 31-55 31-55-31 55-31Z" fill="url(#cube)" stroke="#377c5c" stroke-width="1.2"/><path d="m100 51 55 31v63l-55-31V51Z" fill="#74b69a" stroke="#377c5c" stroke-width="1.2" stroke-linejoin="round"/><path d="m155 82 55-31v63l-55 31V82Z" fill="#eaf6dc" stroke="#377c5c" stroke-width="1.2" stroke-linejoin="round"/><path d="m128 36 56 31v20l-14 8V75l-56-31" stroke="#377c5c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="m173 115 7 7 16-19" stroke="#397c57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="hero-stats"><div><b id="plugin-count">—</b><span>已收录插件</span></div><div><b id="hero-date">—</b><span>目录更新日期</span></div></div>
+          <div class="source-box"><label id="source-label" for="source-url">目录地址</label><div class="input-copy"><input id="source-url" readonly aria-label="插件市场目录地址"><button id="copy-source" class="copy-button" type="button">复制地址</button></div><p id="source-help">在 FBZ 扩展中心添加此市场源。</p></div>
+        </aside>
+      </section>
+      <section class="catalog section" id="plugins" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <div><span class="section-kicker">01 / DISCOVER</span><h2 id="catalog-title">插件目录</h2><p>随市场目录自动更新，浏览当前收录的插件与版本。</p></div>
+          <div class="catalog-state" role="status" id="catalog-state"><i></i><span>正在获取目录</span></div>
+        </div>
+        <div class="toolbar" role="search" aria-label="筛选插件">
+          <label class="search-box"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="sr-only">搜索插件</span><input id="search" type="search" placeholder="搜索插件名称、ID 或标签…" autocomplete="off"></label>
+          <label class="select-wrap"><span>分类</span><select id="category" aria-label="插件分类"><option value="">全部分类</option></select></label>
+          <label class="select-wrap"><span>运行时</span><select id="runtime" aria-label="插件运行时"><option value="">全部运行时</option></select></label>
+          <button type="button" class="icon-button refresh" id="reload" aria-label="刷新插件目录" title="刷新插件目录"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 10a8 8 0 0 0-14-5m0 0v5m0-5h5m-7 9a8 8 0 0 0 14 5m0 0v-5m0 5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="result-line"><span id="result-count" aria-live="polite">正在加载...</span><a href="/v2/catalog.json" target="_blank" rel="noopener">查看原始 JSON <span aria-hidden="true">↗</span></a></div>
+        <div class="plugin-grid" id="plugin-grid" aria-busy="true"></div>
+        <div class="empty-state" id="empty-state" hidden><span class="empty-icon" aria-hidden="true">⌁</span><h3 id="empty-title">暂无插件</h3><p id="empty-message"></p><button class="button quiet" type="button" id="empty-action">重试</button></div>
+        <noscript><p class="noscript">本页需要 JavaScript 展示目录。你仍可打开 <a href="/v2/catalog.json">原始目录</a>，并在 FBZ 中导入。</p></noscript>
+      </section>
+      <section class="section setup" id="install" aria-labelledby="install-title">
+        <div class="section-heading"><div><span class="section-kicker">02 / GET STARTED</span><h2 id="install-title">三步开始使用</h2><p>插件运行与授权由你的 FBZ 实例管理，本市场不访问你的 FBZ 账号。</p></div></div>
+        <div class="steps">
+          <article><span class="step-number">01</span><div class="step-graphic" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 10h18v16H7zM10 10V5h12v5m-9 7 3 3 3-3m-3-4v7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>添加市场源</h3><p>复制上方目录地址，在 FBZ「扩展中心 → 插件市场」的市场源设置中添加。</p><button class="text-button" id="copy-install" type="button">复制目录地址 <span aria-hidden="true">↗</span></button></article>
+          <article><span class="step-number">02</span><div class="step-graphic" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 4 27 9v8c0 5-4 8-11 11C9 25 5 22 5 17V9l11-5Z" stroke="currentColor" stroke-width="1.8"/><path d="m11 16 3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>审查与安装</h3><p>刷新市场，选择插件，核对版本、发布者公钥与权限。按 FBZ 安全流程批准。</p><a class="text-button" href="#trust">了解签名与信任 <span aria-hidden="true">→</span></a></article>
+          <article><span class="step-number">03</span><div class="step-graphic" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 6v10m0 10a10 10 0 1 0-10-10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9.5 7.5a10 10 0 0 0 6.5 18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div><h3>启用与配置</h3><p>根据插件说明配置账号或授权信息。不同 FBZ 版本及运行时支持情况可能不同。</p><a class="text-button" href="https://doc.videohack.shop/developers/" target="_blank" rel="noopener noreferrer">FBZ 开发文档 <span aria-hidden="true">↗</span></a></article>
+        </div>
+      </section>
+      <section class="trust section" id="trust" aria-labelledby="trust-title">
+        <div class="trust-copy"><span class="section-kicker">03 / TRANSPARENCY</span><h2 id="trust-title">安全，由你掌控。</h2><p>这是独立社区分发源，不代表 FBZ 官方上架或安全审计。安装前请在 FBZ 中核对可信公钥、签名、权限与兼容性。</p><a class="button quiet" href="https://github.com/iLay1678/fbz-plugins" target="_blank" rel="noopener noreferrer">查看仓库说明 <span aria-hidden="true">↗</span></a></div>
+        <div class="trust-list">
+          <div><span class="trust-index">01</span><div><strong>目录快照</strong><p id="signature-note">加载后显示目录签名响应头与完整性状态。</p></div></div>
+          <div><span class="trust-index">02</span><div><strong>插件包的签名与校验和</strong><p>逐项呈现发布者公钥、独立签名和 SHA-256。网页不替代 FBZ 的可信发布者校验。</p></div></div>
+          <div><span class="trust-index">03</span><div><strong>权限与运行环境</strong><p>详情中列出目录声明的权限、平台、审计状态与默认外连域名；原生进程不等于系统级沙箱。</p></div></div>
+        </div>
+      </section>
+    </main>
+    <footer><div class="footer-brand"><b>iLay / FBZ Plugins</b><span>社区插件 · 开放目录 · 自主选择</span></div><div class="footer-links"><a href="https://ilay.top" target="_blank" rel="noopener noreferrer">ilay.top ↗</a><a href="https://github.com/iLay1678/fbz-plugins/issues" target="_blank" rel="noopener noreferrer">问题反馈 ↗</a><a href="/v2/catalog.json">目录 JSON ↗</a></div></footer>
+  </div>
+  <dialog id="plugin-dialog" aria-labelledby="detail-title">
+    <div class="dialog-inner"><div class="dialog-header"><div><p class="section-kicker">PLUGIN DETAILS</p><h2 id="detail-title">插件详情</h2></div><button id="dialog-close" class="icon-button" type="button" aria-label="关闭详情" title="关闭详情">×</button></div><div id="detail-content"></div></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
